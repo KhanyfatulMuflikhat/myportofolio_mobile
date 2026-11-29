@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:myportofolio_mobile/models/experience.dart';
 import 'package:myportofolio_mobile/models/project.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
@@ -84,6 +85,89 @@ void main() {
       final auth = AuthState(api, initialToken: 'stale');
       await auth.logout();
       expect(auth.token, isNull);
+    });
+  });
+
+  group('experiences and achievements', () {
+    test('getExperiences parses server computed fields', () async {
+      final api = fakeApiClient(
+        (_) async => http.Response(jsonEncode([experienceJson]), 200),
+      );
+      final item = (await api.getExperiences()).single;
+      expect(item.categoryDisplay, 'Part-Time');
+      expect(item.starCount, 2);
+      expect(item.endedAt, isNull);
+    });
+
+    test(
+      'createExperience omits read-only fields and sends the token',
+      () async {
+        late http.Request sent;
+        final api = fakeApiClient((request) async {
+          sent = request;
+          return http.Response(jsonEncode(experienceJson), 201);
+        });
+        await api.createExperience(
+          Experience.fromJson(experienceJson),
+          token: 'tok',
+        );
+        final body = jsonDecode(sent.body) as Map<String, dynamic>;
+        expect(sent.method, 'POST');
+        expect(sent.headers['Authorization'], 'Token tok');
+        expect(body.keys, containsAll(['title', 'started_at', 'ended_at']));
+        expect(
+          body.keys,
+          isNot(
+            anyOf(
+              contains('id'),
+              contains('star_count'),
+              contains('is_ongoing'),
+            ),
+          ),
+        );
+      },
+    );
+
+    test('updateExperience PATCHes and deleteExperience DELETEs', () async {
+      final methods = <String>[];
+      final api = fakeApiClient((request) async {
+        methods.add('${request.method} ${request.url.path}');
+        return request.method == 'DELETE'
+            ? http.Response('', 204)
+            : http.Response(jsonEncode(experienceJson), 200);
+      });
+      await api.updateExperience(
+        'e1',
+        Experience.fromJson(experienceJson),
+        token: 'tok',
+      );
+      await api.deleteExperience('e1', token: 'tok');
+      expect(methods, [
+        'PATCH /api/v1/experiences/e1/',
+        'DELETE /api/v1/experiences/e1/',
+      ]);
+    });
+
+    test('achievements round trip through the API', () async {
+      final api = fakeApiClient(
+        (r) async => r.method == 'DELETE'
+            ? http.Response('', 204)
+            : http.Response(jsonEncode([achievementJson]), 200),
+      );
+      expect((await api.getAchievements()).single.levelDisplay, 'National');
+      await api.deleteAchievement('a1', token: 'tok');
+    });
+  });
+
+  group('ApiException', () {
+    test('friendlyMessage never exposes the raw body', () {
+      const error = ApiException(500, '<html>stack trace</html>');
+      expect(error.friendlyMessage, isNot(contains('stack')));
+    });
+
+    test('400 lists the field errors', () {
+      const error = ApiException(400, '{"title":["Title cannot be empty."]}');
+      expect(error.friendlyMessage, contains('title: Title cannot be empty.'));
     });
   });
 }

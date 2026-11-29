@@ -1,40 +1,55 @@
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/models/achievement.dart';
+import 'package:myportofolio_mobile/models/choices.dart';
+import 'package:myportofolio_mobile/services/api_client.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/utils/form_validators.dart';
+import 'package:myportofolio_mobile/widgets/api_error_handler.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:myportofolio_mobile/widgets/date_picker_field.dart';
 import 'package:myportofolio_mobile/widgets/form_page_scaffold.dart';
 import 'package:myportofolio_mobile/widgets/form_styles.dart';
 import 'package:myportofolio_mobile/widgets/summary_dialog.dart';
+import 'package:provider/provider.dart';
 
-/// Formulir tambah Achievement, mengikuti model Achievement di backend Django:
-/// title, issuer, description, level, date_achieved, dan certificate_url.
+/// Form to create (or edit, when [initial] is given) an Achievement through
+/// the authenticated API. Fields mirror the backend `AchievementSerializer`.
 class AchievementFormPage extends StatefulWidget {
-  const AchievementFormPage({super.key});
+  const AchievementFormPage({this.initial, super.key});
+
+  /// Achievement being edited; null means create mode.
+  final Achievement? initial;
 
   @override
   State<AchievementFormPage> createState() => _AchievementFormPageState();
 }
 
 class _AchievementFormPageState extends State<AchievementFormPage> {
-  static const int _titleMaxLength = 100; // samakan dengan models.py
-  static const int _issuerMaxLength = 100; // samakan dengan models.py
-
-  // Samakan isinya dengan pilihan level di models.py
-  static const List<String> _levels = [
-    'Local',
-    'National',
-    'International',
-    'Other',
-  ];
+  static const int _maxLength = 255; // same as models.py
 
   final _formKey = GlobalKey<FormState>();
-  final _titleController = TextEditingController();
-  final _issuerController = TextEditingController();
-  final _descriptionController = TextEditingController();
-  final _certificateController = TextEditingController();
-  final _dateController = TextEditingController();
+  late final TextEditingController _titleController;
+  late final TextEditingController _issuerController;
+  late final TextEditingController _descriptionController;
+  late final TextEditingController _certificateController;
+  late final TextEditingController _dateController;
 
-  String _level = _levels.first;
+  late String _level;
   DateTime? _dateAchieved;
+  bool _isSubmitting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final a = widget.initial;
+    _titleController = TextEditingController(text: a?.title);
+    _issuerController = TextEditingController(text: a?.issuer);
+    _descriptionController = TextEditingController(text: a?.description);
+    _certificateController = TextEditingController(text: a?.certificateUrl);
+    _dateController = TextEditingController(text: a?.dateAchieved);
+    _level = a?.level ?? defaultAchievementLevel;
+    _dateAchieved = a == null ? null : DateTime.parse(a.dateAchieved);
+  }
 
   @override
   void dispose() {
@@ -46,62 +61,86 @@ class _AchievementFormPageState extends State<AchievementFormPage> {
     super.dispose();
   }
 
-  /// Kembalikan form dan semua state ke kondisi awal.
-  void _resetForm() {
-    _formKey.currentState!.reset();
-    _dateController.clear();
-    setState(() {
-      _level = _levels.first;
-      _dateAchieved = null;
-    });
-  }
-
-  void _onSave() {
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+    if (!await ensureLoggedIn(context)) return;
+    if (!mounted) return;
+
+    final api = context.read<ApiClient>();
+    final token = context.read<AuthState>().token;
+    if (token == null) return;
+
+    final initial = widget.initial;
     final certificate = _certificateController.text.trim();
-    showSummaryDialog(
-      context: context,
-      title: 'Achievement berhasil ditambahkan!',
-      rows: {
-        'Judul': _titleController.text.trim(),
-        'Penyelenggara': _issuerController.text.trim(),
-        'Deskripsi': _descriptionController.text.trim(),
-        'Level': _level,
-        'Tanggal': FormValidators.formatDate(_dateAchieved!),
-        'Sertifikat': certificate.isEmpty ? '-' : certificate,
-      },
-      onClose: _resetForm,
+    final draft = Achievement(
+      title: _titleController.text.trim(),
+      issuer: _issuerController.text.trim(),
+      description: _descriptionController.text.trim(),
+      level: _level,
+      dateAchieved: FormValidators.formatDate(_dateAchieved!),
+      certificateUrl: certificate.isEmpty ? null : certificate,
     );
+
+    setState(() => _isSubmitting = true);
+    try {
+      final saved = initial == null
+          ? await api.createAchievement(draft, token: token)
+          : await api.updateAchievement(initial.id!, draft, token: token);
+      if (!mounted) return;
+      setState(() => _isSubmitting = false);
+      await showSummaryDialog(
+        context: context,
+        title: initial == null
+            ? 'Achievement berhasil ditambahkan!'
+            : 'Achievement berhasil diperbarui!',
+        rows: {
+          'Judul': saved.title,
+          'Penyelenggara': saved.issuer,
+          'Deskripsi': saved.description,
+          'Level': saved.levelDisplay,
+          'Tanggal': saved.dateAchieved,
+          'Sertifikat': saved.certificateUrl ?? '-',
+        },
+        onClose: () => Navigator.pop(context, true),
+      );
+    } on Exception catch (e) {
+      if (!mounted) return;
+      setState(() => _isSubmitting = false);
+      await handleApiError(context, e);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return FormPageScaffold(
-      title: 'Add Achievement Form',
+      title: widget.initial == null
+          ? 'Add Achievement Form'
+          : 'Edit Achievement',
       formKey: _formKey,
-      onSave: _onSave,
+      onSave: _submit,
+      isSubmitting: _isSubmitting,
       children: [
         paddedField(
           TextFormField(
             controller: _titleController,
-            maxLength: _titleMaxLength,
+            maxLength: _maxLength,
             decoration: formDecoration('Judul Pencapaian'),
             validator: (v) => FormValidators.requiredText(
               v,
               label: 'Judul',
-              maxLength: _titleMaxLength,
+              maxLength: _maxLength,
             ),
           ),
         ),
         paddedField(
           TextFormField(
             controller: _issuerController,
-            maxLength: _issuerMaxLength,
+            maxLength: _maxLength,
             decoration: formDecoration('Penyelenggara'),
             validator: (v) => FormValidators.requiredText(
               v,
               label: 'Penyelenggara',
-              maxLength: _issuerMaxLength,
+              maxLength: _maxLength,
             ),
           ),
         ),
@@ -118,8 +157,10 @@ class _AchievementFormPageState extends State<AchievementFormPage> {
           DropdownButtonFormField<String>(
             decoration: formDecoration('Level'),
             initialValue: _level,
-            items: _levels
-                .map((l) => DropdownMenuItem(value: l, child: Text(l)))
+            items: achievementLevels.entries
+                .map(
+                  (l) => DropdownMenuItem(value: l.key, child: Text(l.value)),
+                )
                 .toList(),
             onChanged: (v) => setState(() => _level = v!),
           ),

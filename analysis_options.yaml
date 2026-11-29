@@ -18,8 +18,7 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
-     - "**/*.g.dart"
-    - linux/**
+    - "**/*.g.dart"
 
 linter:
   # The lint rules applied to this project can be customized in the

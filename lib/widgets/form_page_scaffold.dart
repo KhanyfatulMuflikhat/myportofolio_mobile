@@ -2,21 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/widgets/form_styles.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 
-/// Kerangka halaman formulir: AppBar bertema, drawer, area aman, scroll,
-/// validasi otomatis saat interaksi, dan tombol Simpan di bagian bawah.
+/// Form page skeleton: themed AppBar, drawer, safe area, scrolling,
+/// validation on interaction, and a Simpan button that shows a spinner
+/// (and is disabled) while [isSubmitting] is true.
 class FormPageScaffold extends StatelessWidget {
-  final String title;
-  final GlobalKey<FormState> formKey;
-  final List<Widget> children;
-  final VoidCallback onSave;
-
   const FormPageScaffold({
-    super.key,
     required this.title,
     required this.formKey,
     required this.children,
     required this.onSave,
+    this.isSubmitting = false,
+    super.key,
   });
+
+  final String title;
+  final GlobalKey<FormState> formKey;
+  final List<Widget> children;
+  final VoidCallback onSave;
+  final bool isSubmitting;
 
   @override
   Widget build(BuildContext context) {
@@ -41,8 +44,14 @@ class FormPageScaffold extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton(
-                      onPressed: onSave,
-                      child: const Text('Simpan'),
+                      onPressed: isSubmitting ? null : onSave,
+                      child: isSubmitting
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Text('Simpan'),
                     ),
                   ),
                 ),

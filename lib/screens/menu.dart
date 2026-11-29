@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/models/item_homepage.dart';
 import 'package:myportofolio_mobile/screens/achievement_form.dart';
+import 'package:myportofolio_mobile/screens/achievement_list_screen.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
@@ -27,6 +29,7 @@ class MyHomePage extends StatelessWidget {
       Icons.work,
       Colors.indigo,
       description: "Lihat daftar pengalaman",
+      destination: (context) => const ExperienceListScreen(),
     ),
     ItemHomepage(
       "Tambah Experience",
@@ -34,12 +37,14 @@ class MyHomePage extends StatelessWidget {
       Colors.teal,
       description: "Tambah pengalaman baru",
       destination: (context) => const ExperienceFormPage(),
+      requiresAuth: true,
     ),
     ItemHomepage(
       "Lihat Achievement",
       Icons.emoji_events,
       Colors.orange.shade800,
       description: "Lihat daftar pencapaian",
+      destination: (context) => const AchievementListScreen(),
     ),
     ItemHomepage(
       "Tambah Achievement",
@@ -47,6 +52,7 @@ class MyHomePage extends StatelessWidget {
       Colors.purple,
       description: "Tambah pencapaian baru",
       destination: (context) => const AchievementFormPage(),
+      requiresAuth: true,
     ),
     ItemHomepage(
       "Lihat Projects",

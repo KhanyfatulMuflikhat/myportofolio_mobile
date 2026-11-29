@@ -33,3 +33,33 @@ Widget testApp(Widget home, {ApiClient? client, String? token}) {
     child: MaterialApp(home: home),
   );
 }
+
+/// Sample payloads shaped like the DRF serializers.
+final experienceJson = <String, dynamic>{
+  'id': 'e1',
+  'title': 'Asisten Dosen',
+  'description': 'Membantu kelas',
+  'category': 'part-time',
+  'category_display': 'Part-Time',
+  'thumbnail': null,
+  'started_at': '2025-01-01',
+  'ended_at': null,
+  'is_ongoing': true,
+  'star_count': 2,
+  'is_starred': false,
+  'starred_by_names': 'a, b',
+};
+
+final achievementJson = <String, dynamic>{
+  'id': 'a1',
+  'title': 'Juara 1',
+  'issuer': 'Fasilkom',
+  'description': 'Lomba web',
+  'level': 'national',
+  'level_display': 'National',
+  'date_achieved': '2025-01-01',
+  'certificate_url': null,
+  'star_count': 0,
+  'is_starred': false,
+  'starred_by_names': '',
+};

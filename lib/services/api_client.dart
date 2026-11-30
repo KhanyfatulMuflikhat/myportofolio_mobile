@@ -24,8 +24,7 @@ class ApiException implements Exception {
         return data.entries
             .map((entry) {
               final value = entry.value;
-              return '${entry.key}: ${value is List ? 
-              value.join(', ') : value}';
+              return '${entry.key}: ${value is List ? value.join(', ') : value}';
             })
             .join('\n');
       }

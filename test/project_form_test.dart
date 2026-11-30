@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -47,9 +49,14 @@ void main() {
     final api = fakeApiClient((request) async {
       expect(request.headers['Authorization'], 'Token tok');
       return http.Response(
-        '{"id":"1","title":"Portfolio","description":"Mobile app",'
-        '"tech_stack":"Flutter","project_url":"https://example.com",'
-        '"project_image_url":""}',
+        jsonEncode({
+          'id': '1',
+          'title': 'Portfolio',
+          'description': 'Mobile app',
+          'tech_stack': 'Flutter',
+          'project_url': 'https://example.com',
+          'project_image_url': '',
+        }),
         201,
       );
     });

@@ -8,12 +8,12 @@ import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 /// `confirmMessage`, dialog konfirmasi tampil lebih dulu dan SnackBar
 /// hanya muncul bila pengguna memilih "Ya".
 ///
-/// Tooltip memakai [ItemHomepage.description]; Semantics menandainya sebagai tombol.
+/// Tooltip memakai [ItemHomepage.description];
+/// Semantics menandainya sebagai tombol.
 /// Jika item punya destination, halaman tujuan dibuka setelah SnackBar tampil.
 class ItemCard extends StatelessWidget {
+  const new(this.item, {super.key});
   final ItemHomepage item;
-
-  const ItemCard(this.item, {super.key});
 
   /// Menampilkan dialog konfirmasi; mengembalikan true jika disetujui.
   Future<bool> _confirm(BuildContext context, String message) async {
@@ -49,7 +49,7 @@ class ItemCard extends StatelessWidget {
           backgroundColor: item.color,
           behavior: SnackBarBehavior.floating,
           content: Text(
-            "Kamu telah menekan tombol ${item.name}!",
+            'Kamu telah menekan tombol ${item.name}!',
             style: const TextStyle(color: Colors.white),
           ),
         ),
@@ -71,7 +71,7 @@ class ItemCard extends StatelessWidget {
 
     final destination = item.destination;
     if (destination != null) {
-      Navigator.push(context, MaterialPageRoute(builder: destination));
+      Navigator.push(context, MaterialPageRoute<void>(builder: destination));
     }
   }
 
@@ -100,7 +100,7 @@ class ItemCard extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(item.icon, color: Colors.white, size: 30.0),
+                      Icon(item.icon, color: Colors.white, size: 30),
                       const Padding(padding: EdgeInsets.all(3)),
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 80),

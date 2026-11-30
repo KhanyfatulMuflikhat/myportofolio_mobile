@@ -13,7 +13,7 @@ import 'package:provider/provider.dart';
 /// Navigation drawer: home, public lists, protected add forms, and
 /// login/logout depending on the session.
 class LeftDrawer extends StatelessWidget {
-  const LeftDrawer({super.key});
+  const new({super.key});
 
   /// Closes the drawer, optionally asks for login, then pushes [builder].
   Future<void> _open(
@@ -21,8 +21,7 @@ class LeftDrawer extends StatelessWidget {
     WidgetBuilder builder, {
     bool requiresAuth = false,
   }) async {
-    final navigator = Navigator.of(context);
-    navigator.pop();
+    final navigator = Navigator.of(context)..pop();
     if (requiresAuth && !await ensureLoggedIn(navigator.context)) return;
     await navigator.push(MaterialPageRoute<void>(builder: builder));
   }
@@ -62,7 +61,7 @@ class LeftDrawer extends StatelessWidget {
             title: const Text('Home'),
             onTap: () => Navigator.pushReplacement(
               context,
-              MaterialPageRoute(builder: (context) => MyHomePage()),
+              MaterialPageRoute<void>(builder: (context) => MyHomePage()),
             ),
           ),
           ListTile(
@@ -128,10 +127,9 @@ class LeftDrawer extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.login),
               title: const Text('Login'),
-              onTap: () {
-                final navigator = Navigator.of(context);
-                navigator.pop();
-                ensureLoggedIn(navigator.context);
+              onTap: () async {
+                final navigator = Navigator.of(context)..pop();
+                await ensureLoggedIn(navigator.context);
               },
             ),
         ],

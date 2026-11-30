@@ -21,7 +21,7 @@ Future<bool> handleApiError(BuildContext context, Object error) async {
       await auth.logout();
       show('Session expired. Please log in again.');
       if (!context.mounted) return false;
-      return ensureLoggedIn(context);
+      return await ensureLoggedIn(context);
     }
     show(error.friendlyMessage);
     return false;

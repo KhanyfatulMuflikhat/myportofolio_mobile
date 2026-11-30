@@ -5,7 +5,7 @@ part 'achievement.g.dart';
 /// Achievement entry synchronized with the DRF `AchievementSerializer`.
 @JsonSerializable(fieldRename: FieldRename.snake)
 class Achievement {
-  const Achievement({
+  const new({
     required this.title,
     required this.issuer,
     required this.description,
@@ -19,8 +19,7 @@ class Achievement {
     this.starredByNames = '',
   });
 
-  factory Achievement.fromJson(Map<String, dynamic> json) =>
-      _$AchievementFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$AchievementFromJson(json);
 
   /// Assigned by the server.
   @JsonKey(includeToJson: false)

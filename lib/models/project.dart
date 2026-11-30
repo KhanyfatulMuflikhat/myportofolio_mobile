@@ -5,7 +5,7 @@ part 'project.g.dart';
 /// Portfolio project synchronized with the Django REST Framework API.
 @JsonSerializable(fieldRename: FieldRename.snake)
 class Project {
-  const Project({
+  const new({
     required this.title,
     required this.description,
     required this.techStack,
@@ -14,8 +14,7 @@ class Project {
     this.id,
   });
 
-  factory Project.fromJson(Map<String, dynamic> json) =>
-      _$ProjectFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$ProjectFromJson(json);
 
   /// Assigned by the server, so it is excluded from request bodies.
   @JsonKey(includeToJson: false)

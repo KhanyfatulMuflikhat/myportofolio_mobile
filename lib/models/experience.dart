@@ -8,7 +8,7 @@ part 'experience.g.dart';
 /// Fields computed by the server are excluded from request bodies.
 @JsonSerializable(fieldRename: FieldRename.snake)
 class Experience {
-  const Experience({
+  const new({
     required this.title,
     required this.description,
     required this.category,
@@ -23,8 +23,7 @@ class Experience {
     this.starredByNames = '',
   });
 
-  factory Experience.fromJson(Map<String, dynamic> json) =>
-      _$ExperienceFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$ExperienceFromJson(json);
 
   /// Assigned by the server.
   @JsonKey(includeToJson: false)

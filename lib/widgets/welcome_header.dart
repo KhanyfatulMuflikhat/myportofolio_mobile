@@ -5,14 +5,14 @@ import 'package:flutter/material.dart';
 /// Inisial dan nama panggilan diturunkan dari [name], sehingga tidak ada
 /// data yang ditulis ulang (hardcode) di tempat lain.
 class WelcomeHeader extends StatelessWidget {
+  const new({required this.name, super.key});
   final String name;
-
-  const WelcomeHeader({super.key, required this.name});
 
   List<String> get _words =>
       name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
 
-  /// Huruf pertama kata pertama dan terakhir, mis. "Khanyfatul Muflikhat" -> "KM".
+  /// Huruf pertama kata pertama dan terakhir,
+  /// mis. "Khanyfatul Muflikhat" -> "KM".
   String get _initials {
     final words = _words;
     if (words.isEmpty) return '?';
@@ -29,9 +29,9 @@ class WelcomeHeader extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       child: Card(
-        elevation: 2.0,
+        elevation: 2,
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(16),
           child: Row(
             children: [
               CircleAvatar(
@@ -46,7 +46,7 @@ class WelcomeHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 16.0),
+              const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,10 +55,10 @@ class WelcomeHeader extends StatelessWidget {
                       'Selamat datang, $_firstName!',
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        fontSize: 18.0,
+                        fontSize: 18,
                       ),
                     ),
-                    const SizedBox(height: 4.0),
+                    const SizedBox(height: 4),
                     const Text('Selamat datang di MyPortfolio Mobile!'),
                   ],
                 ),

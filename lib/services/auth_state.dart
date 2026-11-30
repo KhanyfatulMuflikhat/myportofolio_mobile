@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 
-/// Holds the in-memory authentication token for the current session.
+/// Holds the in-memory authentication
+/// token for the current session.
 class AuthState extends ChangeNotifier {
-  AuthState(this._apiClient, {String? initialToken}) : _token = initialToken;
+  new(this._apiClient, {String? initialToken}) : _token = initialToken;
 
   final ApiClient _apiClient;
   String? _token;
@@ -11,7 +12,8 @@ class AuthState extends ChangeNotifier {
   String? get token => _token;
   bool get isLoggedIn => _token != null;
 
-  /// Logs in and notifies listeners. Throws [ApiException] on bad credentials.
+  /// Logs in and notifies listeners.
+  /// Throws [ApiException] on bad credentials.
   Future<void> login(String username, String password) async {
     _token = await _apiClient.obtainToken(username, password);
     notifyListeners();
@@ -25,7 +27,8 @@ class AuthState extends ChangeNotifier {
     try {
       await _apiClient.logout(token: current);
     } on ApiException {
-      // The token is already invalid on the server; clearing it locally is enough.
+      // The token is already invalid on the server
+      //clearing it locally is enough.
     } finally {
       _token = null;
       notifyListeners();

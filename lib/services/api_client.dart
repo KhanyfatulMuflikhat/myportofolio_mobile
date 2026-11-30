@@ -8,14 +8,15 @@ import 'package:myportofolio_mobile/models/project.dart';
 
 /// Exception thrown when an API request returns a non-2xx status code.
 class ApiException implements Exception {
-  const ApiException(this.statusCode, this.message);
+  const new(this.statusCode, this.message);
 
   final int statusCode;
 
   /// Raw response body.
   final String message;
 
-  /// Field errors of a DRF 400 response, one `field: message` per line.
+  /// Field errors of a DRF 400 response,
+  /// one `field: message` per line.
   String get details {
     try {
       final data = jsonDecode(message);
@@ -23,17 +24,18 @@ class ApiException implements Exception {
         return data.entries
             .map((entry) {
               final value = entry.value;
-              return '${entry.key}: ${value is List ? value.join(', ') : value}';
+              return '${entry.key}: ${value is List ? 
+              value.join(', ') : value}';
             })
             .join('\n');
       }
     } on FormatException {
-      // The body is not JSON (for example an HTML error page).
+      // The body is not JSON.
     }
     return '';
   }
 
-  /// Message safe to show to users (never the raw server body).
+  /// Message safe to show to users.
   String get friendlyMessage {
     final base = switch (statusCode) {
       400 => 'Some fields are invalid.',
@@ -53,10 +55,11 @@ class ApiException implements Exception {
 
 /// HTTP client for the MyPortfolio Django REST Framework backend.
 ///
-/// Header keys are plain strings (not `dart:io` HttpHeaders) so the client
-/// also works on Flutter Web. Reads are public; writes need a token.
+/// Header keys are plain strings (not `dart:io` HttpHeaders)
+/// also the client also works on Flutter Web.
+/// Reads are public and writes need a token.
 class ApiClient {
-  ApiClient({http.Client? client, this.baseUrl = apiBaseUrl})
+  new({http.Client? client, this.baseUrl = apiBaseUrl})
     : _client = client ?? http.Client();
 
   final http.Client _client;

@@ -5,7 +5,7 @@ import 'package:myportofolio_mobile/screens/resource_detail_screen.dart';
 
 /// Shows every attribute of one [Achievement].
 class AchievementDetailScreen extends StatelessWidget {
-  const AchievementDetailScreen({required this.achievement, super.key});
+  const new({required this.achievement, super.key});
 
   final Achievement achievement;
 

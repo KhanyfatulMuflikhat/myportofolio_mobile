@@ -15,7 +15,7 @@ import 'package:provider/provider.dart';
 /// Form to create (or edit, when [initial] is given) an Achievement through
 /// the authenticated API. Fields mirror the backend `AchievementSerializer`.
 class AchievementFormPage extends StatefulWidget {
-  const AchievementFormPage({this.initial, super.key});
+  const new({this.initial, super.key});
 
   /// Achievement being edited; null means create mode.
   final Achievement? initial;

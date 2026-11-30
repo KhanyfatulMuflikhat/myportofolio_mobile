@@ -13,7 +13,7 @@ import 'package:provider/provider.dart';
 /// Form to create (or edit, when [initial] is given) a Project through the
 /// authenticated API. Fields mirror the backend `ProjectSerializer`.
 class ProjectFormPage extends StatefulWidget {
-  const ProjectFormPage({this.initial, super.key});
+  const new({this.initial, super.key});
 
   /// Project being edited; null means create mode.
   final Project? initial;

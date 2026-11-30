@@ -17,64 +17,64 @@ import 'package:provider/provider.dart';
 ///
 /// Stateless karena seluruh datanya tetap selama aplikasi berjalan.
 class MyHomePage extends StatelessWidget {
-  MyHomePage({super.key});
+  new({super.key});
 
-  final String npm = "2506589755";
-  final String nama = "Khanyfatul Muflikhat";
-  final String kelas = "PBP A";
+  final String npm = '2506589755';
+  final String nama = 'Khanyfatul Muflikhat';
+  final String kelas = 'PBP A';
 
   final List<ItemHomepage> items = [
     ItemHomepage(
-      "Lihat Experience",
+      'Lihat Experience',
       Icons.work,
       Colors.indigo,
-      description: "Lihat daftar pengalaman",
+      description: 'Lihat daftar pengalaman',
       destination: (context) => const ExperienceListScreen(),
     ),
     ItemHomepage(
-      "Tambah Experience",
+      'Tambah Experience',
       Icons.add_circle,
       Colors.teal,
-      description: "Tambah pengalaman baru",
+      description: 'Tambah pengalaman baru',
       destination: (context) => const ExperienceFormPage(),
       requiresAuth: true,
     ),
     ItemHomepage(
-      "Lihat Achievement",
+      'Lihat Achievement',
       Icons.emoji_events,
       Colors.orange.shade800,
-      description: "Lihat daftar pencapaian",
+      description: 'Lihat daftar pencapaian',
       destination: (context) => const AchievementListScreen(),
     ),
     ItemHomepage(
-      "Tambah Achievement",
+      'Tambah Achievement',
       Icons.military_tech,
       Colors.purple,
-      description: "Tambah pencapaian baru",
+      description: 'Tambah pencapaian baru',
       destination: (context) => const AchievementFormPage(),
       requiresAuth: true,
     ),
     ItemHomepage(
-      "Lihat Projects",
+      'Lihat Projects',
       Icons.folder,
       Colors.blue.shade700,
-      description: "Lihat daftar proyek",
+      description: 'Lihat daftar proyek',
       destination: (context) => const ProjectListScreen(),
     ),
     ItemHomepage(
-      "Tambah Proyek",
+      'Tambah Proyek',
       Icons.create_new_folder,
       Colors.blueGrey.shade700,
-      description: "Isi formulir proyek baru",
+      description: 'Isi formulir proyek baru',
       destination: (context) => const ProjectFormPage(),
       requiresAuth: true,
     ),
     ItemHomepage(
-      "Logout",
+      'Logout',
       Icons.logout,
       Colors.red.shade600,
-      description: "Keluar dari akun",
-      confirmMessage: "Yakin ingin keluar dari akun?",
+      description: 'Keluar dari akun',
+      confirmMessage: 'Yakin ingin keluar dari akun?',
       action: (context) => context.read<AuthState>().logout(),
     ),
   ];
@@ -94,9 +94,8 @@ class MyHomePage extends StatelessWidget {
       // SingleChildScrollView mencegah overflow di layar kecil / jendela sempit.
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Row(
                 children: [
@@ -123,7 +122,7 @@ class MyHomePage extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 16.0),
+              const SizedBox(height: 16),
               WelcomeHeader(name: nama),
               LayoutBuilder(
                 builder: (context, constraints) {
@@ -138,7 +137,7 @@ class MyHomePage extends StatelessWidget {
                     mainAxisSpacing: 10,
                     crossAxisCount: columns,
                     shrinkWrap: true,
-                    children: items.map((item) => ItemCard(item)).toList(),
+                    children: items.map(ItemCard.new).toList(),
                   );
                 },
               ),

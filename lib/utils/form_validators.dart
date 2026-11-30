@@ -2,7 +2,7 @@
 ///
 /// Semua fungsi murni (tanpa state/UI), sehingga mudah diuji.
 class FormValidators {
-  FormValidators._();
+  new _();
 
   /// Wajib diisi (spasi saja ditolak) dan opsional dibatasi panjangnya.
   static String? requiredText(

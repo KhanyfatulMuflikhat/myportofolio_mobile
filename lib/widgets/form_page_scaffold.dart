@@ -6,7 +6,7 @@ import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 /// validation on interaction, and a Simpan button that shows a spinner
 /// (and is disabled) while [isSubmitting] is true.
 class FormPageScaffold extends StatelessWidget {
-  const FormPageScaffold({
+  const new({
     required this.title,
     required this.formKey,
     required this.children,

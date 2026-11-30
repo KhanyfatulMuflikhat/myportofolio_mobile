@@ -5,7 +5,7 @@ import 'package:myportofolio_mobile/screens/resource_detail_screen.dart';
 
 /// Shows every attribute of one [Experience].
 class ExperienceDetailScreen extends StatelessWidget {
-  const ExperienceDetailScreen({required this.experience, super.key});
+  const new({required this.experience, super.key});
 
   final Experience experience;
 

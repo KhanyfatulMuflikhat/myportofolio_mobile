@@ -6,7 +6,7 @@ import 'package:myportofolio_mobile/screens/resource_list_screen.dart';
 
 /// Public list of projects.
 class ProjectListScreen extends StatelessWidget {
-  const ProjectListScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

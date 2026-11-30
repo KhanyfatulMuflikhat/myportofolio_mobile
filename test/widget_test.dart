@@ -1,5 +1,5 @@
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:myportofolio_mobile/screens/achievement_form.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/login_screen.dart';
@@ -8,7 +8,7 @@ import 'test_helpers.dart';
 
 void main() {
   testWidgets('Menu menampilkan identitas dan SnackBar saat kartu ditekan', (
-    WidgetTester tester,
+    tester,
   ) async {
     await tester.pumpWidget(testMyApp());
 
@@ -28,7 +28,7 @@ void main() {
   });
 
   testWidgets('Logout meminta konfirmasi sebelum menampilkan SnackBar', (
-    WidgetTester tester,
+    tester,
   ) async {
     await tester.pumpWidget(testMyApp());
 
@@ -55,7 +55,7 @@ void main() {
   });
 
   testWidgets('Tambah Experience meminta login bila belum login', (
-    WidgetTester tester,
+    tester,
   ) async {
     await tester.pumpWidget(testMyApp());
     await tester.ensureVisible(find.text('Tambah Experience'));
@@ -64,9 +64,7 @@ void main() {
     expect(find.byType(LoginScreen), findsOneWidget);
   });
 
-  testWidgets('Form Experience menolak isian kosong', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('Form Experience menolak isian kosong', (tester) async {
     await tester.pumpWidget(testApp(const ExperienceFormPage(), token: 'x'));
     await tester.ensureVisible(find.text('Simpan'));
     await tester.tap(find.text('Simpan'));
@@ -78,7 +76,7 @@ void main() {
   });
 
   testWidgets('Tambah Achievement meminta login bila belum login', (
-    WidgetTester tester,
+    tester,
   ) async {
     await tester.pumpWidget(testMyApp());
     await tester.ensureVisible(find.text('Tambah Achievement'));
@@ -87,9 +85,7 @@ void main() {
     expect(find.byType(LoginScreen), findsOneWidget);
   });
 
-  testWidgets('Form Achievement menolak isian kosong', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('Form Achievement menolak isian kosong', (tester) async {
     await tester.pumpWidget(testApp(const AchievementFormPage(), token: 'x'));
     await tester.ensureVisible(find.text('Simpan'));
     await tester.tap(find.text('Simpan'));

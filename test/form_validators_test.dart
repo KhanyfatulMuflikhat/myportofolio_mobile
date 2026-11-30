@@ -67,7 +67,7 @@ void main() {
     test('hari ini dan masa lalu lolos', () {
       expect(FormValidators.pastOrTodayDate(today, today: today), isNull);
       expect(
-        FormValidators.pastOrTodayDate(DateTime(2025, 1, 1), today: today),
+        FormValidators.pastOrTodayDate(DateTime(2025), today: today),
         isNull,
       );
     });

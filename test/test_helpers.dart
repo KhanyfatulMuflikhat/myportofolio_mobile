@@ -20,7 +20,8 @@ ApiClient fakeApiClient([
 Widget testMyApp([ApiClient? client]) =>
     MyApp(apiClient: client ?? fakeApiClient());
 
-/// Wraps [home] with the same providers as the app. Pass [token] to start logged in.
+/// Wraps [home] with the same providers as the app.
+/// Pass [token] to start logged in.
 Widget testApp(Widget home, {ApiClient? client, String? token}) {
   final api = client ?? fakeApiClient();
   return MultiProvider(

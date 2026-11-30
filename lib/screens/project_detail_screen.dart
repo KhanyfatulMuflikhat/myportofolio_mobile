@@ -5,7 +5,7 @@ import 'package:myportofolio_mobile/screens/resource_detail_screen.dart';
 
 /// Shows every attribute of one [Project].
 class ProjectDetailScreen extends StatelessWidget {
-  const ProjectDetailScreen({required this.project, super.key});
+  const new({required this.project, super.key});
 
   final Project project;
 

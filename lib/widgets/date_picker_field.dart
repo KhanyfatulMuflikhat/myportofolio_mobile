@@ -4,6 +4,16 @@ import 'package:flutter/material.dart';
 ///
 /// Teks tampil lewat [controller]; tanggal terpilih dikirim ke [onPicked].
 class DatePickerField extends StatelessWidget {
+  const new({
+    required this.label,
+    required this.controller,
+    required this.value,
+    required this.onPicked,
+    super.key,
+    this.validator,
+    this.enabled = true,
+    this.lastDate,
+  });
   final String label;
   final TextEditingController controller;
   final DateTime? value;
@@ -11,17 +21,6 @@ class DatePickerField extends StatelessWidget {
   final FormFieldValidator<String>? validator;
   final bool enabled;
   final DateTime? lastDate;
-
-  const DatePickerField({
-    super.key,
-    required this.label,
-    required this.controller,
-    required this.value,
-    required this.onPicked,
-    this.validator,
-    this.enabled = true,
-    this.lastDate,
-  });
 
   Future<void> _pick(BuildContext context) async {
     final picked = await showDatePicker(
@@ -43,7 +42,7 @@ class DatePickerField extends StatelessWidget {
         labelText: label,
         hintText: 'YYYY-MM-DD',
         suffixIcon: const Icon(Icons.calendar_today),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
       ),
       onTap: () => _pick(context),
       validator: validator,

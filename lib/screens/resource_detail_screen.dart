@@ -11,7 +11,7 @@ import 'package:provider/provider.dart';
 /// empty). Edit and Delete only appear while logged in. The screen pops with
 /// `true` after a change so the list can refresh.
 class ResourceDetailScreen extends StatelessWidget {
-  const ResourceDetailScreen({
+  const new({
     required this.title,
     required this.fields,
     required this.onDelete,

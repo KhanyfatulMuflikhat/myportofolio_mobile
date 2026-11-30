@@ -6,7 +6,7 @@ import 'package:myportofolio_mobile/screens/resource_list_screen.dart';
 
 /// Public list of achievements.
 class AchievementListScreen extends StatelessWidget {
-  const AchievementListScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

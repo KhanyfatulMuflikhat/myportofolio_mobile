@@ -6,7 +6,7 @@ import 'package:myportofolio_mobile/screens/resource_list_screen.dart';
 
 /// Public list of experiences.
 class ExperienceListScreen extends StatelessWidget {
-  const ExperienceListScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

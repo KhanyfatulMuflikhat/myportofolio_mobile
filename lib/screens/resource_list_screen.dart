@@ -11,7 +11,7 @@ import 'package:provider/provider.dart';
 /// do not refetch. Opening an item or the add form reloads the list when
 /// they report a change by popping with `true`.
 class ResourceListScreen<T> extends StatefulWidget {
-  const ResourceListScreen({
+  const new({
     required this.title,
     required this.load,
     required this.titleOf,

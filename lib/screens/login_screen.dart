@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 
 /// Login form. Pops with `true` when the user logged in successfully.
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  const new({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();

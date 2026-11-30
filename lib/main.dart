@@ -9,7 +9,7 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({required this.apiClient, super.key});
+  const new({required this.apiClient, super.key});
 
   final ApiClient apiClient;
 

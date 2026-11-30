@@ -15,8 +15,7 @@ class ApiException implements Exception {
   /// Raw response body.
   final String message;
 
-  /// Field errors of a DRF 400 response,
-  /// one `field: message` per line.
+  /// Field errors of a DRF 400 response, one `field: message` per line.
   String get details {
     try {
       final data = jsonDecode(message);
@@ -24,12 +23,13 @@ class ApiException implements Exception {
         return data.entries
             .map((entry) {
               final value = entry.value;
-              return '${entry.key}: ${value is List ? value.join(', ') : value}';
+              final text = value is List ? value.join(', ') : '$value';
+              return '${entry.key}: $text';
             })
             .join('\n');
       }
     } on FormatException {
-      // The body is not JSON.
+      // The body is not JSON (for example an HTML error page).
     }
     return '';
   }
